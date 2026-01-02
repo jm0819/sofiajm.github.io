@@ -1,0 +1,303 @@
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+@keyframes gentleShake {
+    0%, 100% { 
+        transform: translateX(0) scale(1); 
+    }
+    33% { 
+        transform: translateX(-3px) scale(1.01); 
+    }
+    66% { 
+        transform: translateX(3px) scale(1.01); 
+    }
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", "Segoe UI Variable", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    letter-spacing: 0.2px;
+    background-color: #ffffff; /* soft white */
+    color: #1a1a1a;            /* not pure black */
+    text-align: center;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.subtitle {
+    margin-top: 0;
+    margin-bottom: 0;
+    line-height: 1.4;
+    opacity: 0.8;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    background-color: #ffffff;
+    padding: 0.1px;
+    border-bottom: 3px solid #e5e5e5;
+    z-index: 1000;
+    display: flex;          /* make items horizontal */
+    justify-content: space-between; /* space between left and right */
+    align-items: center;
+    transition: background-color 0.5s, color 0.5s;
+}
+
+header select {
+    margin: 0px 15px;
+    padding: 5px;
+    font-size: 12px;
+    transition: color 0.5s, background-color 0.5s, border-color 0.5s;
+    font-family: inherit; /* This makes it use Segoe UI like the rest */
+    border: 1px solid #d1d1d1;
+    border-radius: 4px;
+    background-color: #ffffff;
+    color: #1a1a1a;
+    cursor: pointer;
+}
+
+header h1 {
+    margin: 8px 20px;  /* Adjust the value as needed */
+    padding: 0;      /* Optional, to reset padding */
+}
+
+/* DARK MODE */
+body.dark {
+    background-color: #1f1f1f; /* Fluent UI dark */
+    color: #e6e6e6;            /* soft white */
+}
+
+body.dark header {
+    background-color: #1f1f1f;
+    border-bottom: 1px solid #2d2d2d;
+}
+
+body.dark header select {
+    background-color: #2d2d2d;
+    color: #e6e6e6;
+    border-color: #404040;
+}
+
+header select option {
+    background-color: #ffffff;
+    color: #1a1a1a;
+}
+
+body.dark header select option {
+    background-color: #2d2d2d;
+    color: #e6e6e6;
+}
+
+header select:hover {
+    border-color: #a0a0a0;
+}
+
+body.dark header select:hover {
+    border-color: #606060;
+}
+
+.circular-img {
+    width: 150px;          /* adjust size */
+    height: 150px;
+    border-radius: 50%;    /* circle */
+    object-fit: cover;
+    border: 2px solid #d0d0d0; /* default border for light mode */
+    transition: border 0.5s; /* smooth transition when switching modes */
+}
+
+body.dark .circular-img {
+    border: 2px solid#3a3a3a;
+}
+
+.gallery-container {
+    position: relative;
+    width: 260px; /* width of 1 image */
+    margin: 20px auto;
+    overflow: hidden;
+    border-radius: 10px;
+}
+.gallery {
+    display: flex;
+    scroll-behavior: smooth;
+    border-radius: 10px; 
+}
+
+.gallery img {
+    width: 100%;
+    height: auto;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: transform 0.3s ease, border-radius 0.3s ease;
+    transform-origin: center;
+}
+
+.gallery img.shake {
+    animation: gentleShake 0.5s ease-in-out;
+    z-index: 1; /* Bring to front during shake */
+}
+
+.gallery-wrapper {
+    position: relative; /* ensure arrows are positioned relative to gallery */
+    width: fit-content;
+    margin: 20px auto;
+    display: flex;
+    flex-direction: column; 
+    align-items: center;  /* vertical alignment */
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Disable text/image selection during drag */
+.gallery, .gallery img {
+    user-select: none;      /* Prevent selecting text/images */
+    -webkit-user-drag: none; /* Safari */
+    -webkit-touch-callout: none; /* iOS */
+    cursor: grab;           /* show grab cursor */
+}
+
+.gallery:active {
+    cursor: grabbing;       /* cursor while dragging */
+}
+
+.scroll-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center; /* centers the arrow inside the circle */
+    width: 40px;  /* fixed circle size */
+    height: 40px;
+    background-color: #e5e5e5; /* neutral light */
+    color: #1a1a1a;
+    border: none;
+    font-size: 24px;
+    padding: 0;
+    cursor: pointer;
+    border-radius: 50%;
+    z-index: 10;
+    transition: background-color 0.3s;
+}
+
+.scroll-btn:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+body.dark .scroll-btn {
+    background-color: #2b2b2b;
+    color: #e6e6e6;
+}
+
+body.dark .scroll-btn:hover {
+    background-color: #3a3a3a;
+}
+
+#scrollLeft {
+    left: -65px; /* adjust spacing */
+}
+#scrollRight {
+    right: -65px;
+}
+
+.dots {
+    display: flex;            /* horizontal layout */
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.dots .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #ccc;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    border: none; /* Ensure no border */
+    padding: 0; /* Ensure no padding */
+    outline: none;
+}
+
+.dots .dot.active {
+    background-color: #333; /* dark when active, overridden in dark mode */
+}
+
+body.dark .dots .dot {
+    background-color: #666;
+}
+
+body.dark .dots .dot.active {
+    background-color: #fff;
+}
+
+footer {
+    margin-top: 50px;
+    text-align: center;
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+
+    .gallery-container {
+        position: relative;
+        width: 320px;
+        height: 320px;          /* ensure container height matches image */
+        overflow: hidden;       /* clip images for rounded corners */
+        border-radius: 15px;    /* rounded corners on container */
+        margin: 20px auto;
+    }
+
+    .gallery {
+        display: flex;
+        transition: transform 0.3s ease;
+        height: 100%;           /* fill container to prevent cropping */
+        align-items: center;    /* vertically center images */
+    }
+
+    .gallery img {
+        width: 100%;            /* fill container width */
+        height: 100%;           /* fill container height */
+        object-fit: cover;      /* crop correctly */
+        border-radius: 15px;
+        flex-shrink: 0;
+        transition: transform 0.3s ease;
+        backface-visibility: hidden;
+        transform: translateZ(0);
+        display: block;
+    }
+
+    .dots {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 10px;
+        position: relative; /* keep it relative to wrapper */
+        z-index: 10; 
+    }
+
+    #scrollLeft {
+        left: -70px;
+    }
+    #scrollRight {
+        right: -70px;
+    }
+
+    .scroll-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center; /* center arrow in circle */
+        padding: 0;
+    }
+
+}
